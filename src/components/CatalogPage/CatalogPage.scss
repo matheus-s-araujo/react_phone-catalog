@@ -1,4 +1,6 @@
-.phones-section {
+@use '../../Styles/theme.scss' as *;
+
+.catalog-section {
   &__icons {
     display: flex;
     align-items: center;
@@ -7,7 +9,7 @@
     &-text {
       font-weight: 600;
       font-size: 12px;
-      color: #89939a;
+      color: $text-grey;
     }
   }
 
@@ -16,13 +18,13 @@
       margin: 40px 0 8px;
       font-weight: 800;
       font-size: 48px;
-      color: #313237;
+      color: $text-black;
     }
 
     &-text {
       font-weight: 600;
       font-size: 14px;
-      color: #89939a;
+      color: $text-grey;
     }
   }
 
@@ -39,7 +41,7 @@
       &-text {
         font-size: 12px;
         font-weight: 700;
-        color: #89939a;
+        color: $text-grey;
       }
 
       &-box {
@@ -48,45 +50,45 @@
         margin-bottom: 24px;
         font-weight: 700;
         font-size: 14px;
-        border: 1px solid #b4bdc3;
+        border: 1px solid $button-border-grey;
         border-radius: 8px;
 
         &:hover {
-          border: 1px solid #89939a;
-          border-radius: 8px;
+          border-color: $text-grey;
         }
 
         &:focus {
-          border: 1px solid #0f0f11;
+          border-color: $text-black;
         }
 
         & :nth-child(n) {
-          color: #89939a;
+          color: $text-grey;
         }
 
         & :nth-child(n):hover {
-          color: #0f0f11;
-          background-color: #fafbfc;
+          color: $text-black;
+          background-color: $background-white;
         }
       }
     }
   }
 
-  &__catalogue {
-    max-width: 272px;
-    padding: 32px;
-    border: 1px solid #e2e6e9;
-    box-shadow: 0 2px 16px 0 #0000001a;
+  &__showcase {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 40px 16px;
 
     &-product {
+      max-width: 272px;
+      padding: 32px;
+      border: 1px solid $button-background-white;
+      border-radius: 8px;
+      box-shadow: 0 2px 16px 0 #0000001a;
       display: flex;
       flex-direction: column;
       gap: 8px;
-
-      &__name {
-        font-weight: 600;
-        font-size: 14px;
-      }
 
       &__image {
         width: 208px;
@@ -99,15 +101,20 @@
         }
       }
 
+      &__name {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
       &__prices {
         padding-bottom: 8px;
         font-size: 22px;
         font-weight: 800;
-        border-bottom: 1px solid #e2e6e9;
+        border-bottom: 1px solid $button-background-white;
 
         &-old {
           margin-left: 8px;
-          color: #89939a;
+          color: $text-grey;
           font-weight: 600;
           text-decoration: line-through;
         }
@@ -122,12 +129,12 @@
         &-text {
           font-size: 12px;
           font-weight: 700;
-          color: #0f0f11;
+          color: $text-black;
           display: flex;
           justify-content: space-between;
 
           & :nth-child(1) {
-            color: #89939a;
+            color: $text-grey;
           }
         }
       }
@@ -137,16 +144,21 @@
         justify-content: space-between;
 
         &-cart {
-          color: white;
+          color: $default-white;
           padding: 10px 40px;
-          background-color: #4219d0;
+          background-color: $button-purple;
+          border: none;
           border-radius: 48px;
 
-          &-pressed {
-            color: #4219d0;
+          &:hover {
+            box-shadow: 0px 3px 13px 0px #17203166;
+          }
+
+          &__pressed {
+            color: $button-purple;
             padding: 10px 40px;
-            background-color: white;
-            border: 1px solid #E2E6E9;
+            background-color: $default-white;
+            border: 1px solid $button-background-white;
             border-radius: 48px;
           }
         }
@@ -157,7 +169,7 @@
           display: flex;
           align-items: center;
           justify-content: center;
-          border: 1px solid #b4bdc3;
+          border: 1px solid $button-border-grey;
           border-radius: 48px;
         }
       }

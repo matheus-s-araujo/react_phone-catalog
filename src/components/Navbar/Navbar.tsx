@@ -2,30 +2,45 @@ import { Link, NavLink } from 'react-router-dom';
 import './Navbar.scss';
 
 export const Navbar = () => {
+  // const category = useParams();
+
   return (
     <nav className="navbar">
       <div className="navbar-navigation">
         <Link className="navbar-navigation__logo" to="/">
-          <img src="../public/img/Logo.png" alt="Logo da loja" />
+          <img
+            className="navbar-navigation__logo-image"
+            src="../public/img/Logo.png"
+            alt="Logo da loja"
+          />
         </Link>
         <div className="navbar-navigation__pages">
           <NavLink className="navbar-navigation__pages-option" to="/">
             Home
           </NavLink>
-          <NavLink className="navbar-navigation__pages-option" to="/phones">
+          <NavLink
+            className="navbar-navigation__pages-option"
+            to="/catalog/phones"
+          >
             Phones
           </NavLink>
-          <NavLink className="navbar-navigation__pages-option" to="/tablets">
+          <NavLink
+            className="navbar-navigation__pages-option"
+            to="/catalog/tablets"
+          >
             Tablets
           </NavLink>
-          <NavLink className="navbar-navigation__pages-option" to="/acessories">
+          <NavLink
+            className="navbar-navigation__pages-option"
+            to="/catalog/acessories"
+          >
             Acessories
           </NavLink>
         </div>
       </div>
       <div className="navbar-shopping">
         <div className="navbar-shopping__option">
-          <Link to="/favorites">
+          <Link className="navbar-shopping__link" to="/favorites">
             <img
               className="navbar-shopping__option-image"
               src="/img/icons/Favourites (Heart Like).svg"
@@ -34,7 +49,7 @@ export const Navbar = () => {
           </Link>
         </div>
         <div className="navbar-shopping__option">
-          <Link to="/cart">
+          <Link className="navbar-shopping__link" to="/cart">
             <img
               className="navbar-shopping__option-image"
               src="/img/icons/Shopping bag (Cart).svg"
