@@ -20,19 +20,19 @@ export const Navbar = () => {
           </NavLink>
           <NavLink
             className="navbar-navigation__pages-option"
-            to="/catalog/phones"
+            to="/catalog/phones/:page"
           >
             Phones
           </NavLink>
           <NavLink
             className="navbar-navigation__pages-option"
-            to="/catalog/tablets"
+            to="/catalog/tablets/:page"
           >
             Tablets
           </NavLink>
           <NavLink
             className="navbar-navigation__pages-option"
-            to="/catalog/acessories"
+            to="/catalog/acessories/:page"
           >
             Acessories
           </NavLink>

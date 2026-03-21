@@ -1,11 +1,36 @@
-/* eslint-disable max-len */
 import './CatalogPage.scss';
+import { NavLink } from 'react-router-dom';
+// import { ProductCard } from '../ProductCard';
+// import { useEffect, useState } from 'react';
+// import { Accessory, Phone, Tablet } from '../../types';
+// import { getListFromCategories } from '../../api/api';
 
-// type CatalogPageProps = {
-//   phonesList: ;
-// };
+// type Device = Phone | Accessory | Tablet;
 
 export const CatalogPage = () => {
+  // const { category } = useParams();
+  // const [deviceList, setDeviceList] = useState<Device[]>([]);
+  // const [pageCategory, setPageCategory] = useState<string>('');
+
+  // useEffect(() => {
+  //   if (category === 'phones') {
+  //     const phonesList = getListFromCategories('phone');
+
+  //     setDeviceList(phonesList);
+  //     setPageCategory('Mobile Phones');
+  //   } else if (category === 'tablets') {
+  //     const tabletsList = getListFromCategories('tablet');
+
+  //     setDeviceList(tabletsList);
+  //     setPageCategory('Tablets');
+  //   } else if (category === 'accessory') {
+  //     const accessoriesList = getListFromCategories('accessory');
+
+  //     setDeviceList(accessoriesList);
+  //     setPageCategory('Accessories');
+  //   }
+  // }, [category]);
+
   return (
     <section className="catalog-section">
       <div className="catalog-section__icons">
@@ -22,7 +47,7 @@ export const CatalogPage = () => {
         <span className="catalog-section__icons-text">Phones</span>
       </div>
       <div className="catalog-section__name">
-        <h1 className="catalog-section__name-title">Mobile phones</h1>
+        <h1 className="catalog-section__name-title">pageCategory</h1>
         <span className="catalog-section__name-text">95 models</span>
       </div>
       <div className="catalog-section__filters">
@@ -31,8 +56,8 @@ export const CatalogPage = () => {
           <select className="catalog-section__filters-select-box">
             <option value="newest">Newest</option>
             <option value="oldest">Oldest</option>
-            <option value="newest">teste</option>
-            <option value="newest">teste</option>
+            <option value="newest">Price (lowest to highiest)</option>
+            <option value="newest">Price (highiest to lowest)</option>
           </select>
         </div>
         <div className="catalog-section__filters-select">
@@ -46,261 +71,44 @@ export const CatalogPage = () => {
       </div>
 
       <div className="catalog-section__showcase">
-        <div className="catalog-section__showcase-product">
-          <div className="catalog-section__showcase-product__image">
-            <img
-              src="/img/phones/apple-iphone-xs/spacegray/00.webp"
-              alt="Imagem do Iphone XS Spacegray"
-            />
-          </div>
-          <p className="catalog-section__showcase-product__name">
-            Apple iPhone Xs 64GB Silver (iMT9G2FS/A)
-          </p>
-          <div className="catalog-section__showcase-product__prices">
-            <span className="catalog-section__showcase-product__prices-new">
-              $799
-            </span>
-            <span className="catalog-section__showcase-product__prices-old">
-              $899
-            </span>
-          </div>
-          <div className="catalog-section__showcase-product__infos">
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Screen</span>
-              <span>5.8” OLED</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Capacity</span>
-              <span>64 GB</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>RAM</span>
-              <span>4 GB</span>
-            </div>
-          </div>
-          <div className="catalog-section__showcase-product__buttons">
-            <button className="catalog-section__showcase-product__buttons-cart">
-              Add to cart
-            </button>
-            {/* <button className="catalog-section__catalogue-showcase-product__buttons-cart__pressed">
-              Added
-            </button> */}
-            <button className="catalog-section__showcase-product__buttons-favorite">
-              <img
-                src="/img/icons/Favourites (Heart Like).svg"
-                alt="Ícone de favoritar item"
-              />
-              {/* <img
-                src="/img/icons/Favourites Filled (Heart Like).svg"
-                alt="Ícone de favoritar item preenchido"
-              /> */}
-            </button>
-          </div>
+        {/* {deviceList.map(device => (
+          <ProductCard device={device} key={device.id} />
+        ))} */}
+      </div>
+
+      <div className="catalog-section__pages">
+        <button className="catalog-section__pages-button">
+          <img
+            src="/img/icons/Chevron (Arrow Left).svg"
+            alt="Ícone do botão para voltar uma página"
+          />
+        </button>
+        <div className="catalog-section__pages-numbers">
+          <NavLink
+            to="/catalog/:category/1"
+            className="catalog-section__pages-numbers__link"
+          >
+            1
+          </NavLink>
+          <NavLink
+            to="/catalog/:category/2"
+            className="catalog-section__pages-numbers__link"
+          >
+            2
+          </NavLink>
+          <NavLink
+            to="/catalog/:category/3"
+            className="catalog-section__pages-numbers__link"
+          >
+            3
+          </NavLink>
         </div>
-        <div className="catalog-section__showcase-product">
-          <div className="catalog-section__showcase-product__image">
-            <img
-              src="/img/phones/apple-iphone-xs/spacegray/00.webp"
-              alt="Imagem do Iphone XS Spacegray"
-            />
-          </div>
-          <p className="catalog-section__showcase-product__name">
-            Apple iPhone Xs 64GB Silver (iMT9G2FS/A)
-          </p>
-          <div className="catalog-section__showcase-product__prices">
-            <span className="catalog-section__showcase-product__prices-new">
-              $799
-            </span>
-            <span className="catalog-section__showcase-product__prices-old">
-              $899
-            </span>
-          </div>
-          <div className="catalog-section__showcase-product__infos">
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Screen</span>
-              <span>5.8” OLED</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Capacity</span>
-              <span>64 GB</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>RAM</span>
-              <span>4 GB</span>
-            </div>
-          </div>
-          <div className="catalog-section__showcase-product__buttons">
-            <button className="catalog-section__showcase-product__buttons-cart">
-              Add to cart
-            </button>
-            {/* <button className="catalog-section__catalogue-showcase-product__buttons-cart__pressed">
-              Added
-            </button> */}
-            <button className="catalog-section__showcase-product__buttons-favorite">
-              <img
-                src="/img/icons/Favourites (Heart Like).svg"
-                alt="Ícone de favoritar item"
-              />
-              {/* <img
-                src="/img/icons/Favourites Filled (Heart Like).svg"
-                alt="Ícone de favoritar item preenchido"
-              /> */}
-            </button>
-          </div>
-        </div>
-        <div className="catalog-section__showcase-product">
-          <div className="catalog-section__showcase-product__image">
-            <img
-              src="/img/phones/apple-iphone-xs/spacegray/00.webp"
-              alt="Imagem do Iphone XS Spacegray"
-            />
-          </div>
-          <p className="catalog-section__showcase-product__name">
-            Apple iPhone Xs 64GB Silver (iMT9G2FS/A)
-          </p>
-          <div className="catalog-section__showcase-product__prices">
-            <span className="catalog-section__showcase-product__prices-new">
-              $799
-            </span>
-            <span className="catalog-section__showcase-product__prices-old">
-              $899
-            </span>
-          </div>
-          <div className="catalog-section__showcase-product__infos">
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Screen</span>
-              <span>5.8” OLED</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Capacity</span>
-              <span>64 GB</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>RAM</span>
-              <span>4 GB</span>
-            </div>
-          </div>
-          <div className="catalog-section__showcase-product__buttons">
-            <button className="catalog-section__showcase-product__buttons-cart">
-              Add to cart
-            </button>
-            {/* <button className="catalog-section__catalogue-showcase-product__buttons-cart__pressed">
-              Added
-            </button> */}
-            <button className="catalog-section__showcase-product__buttons-favorite">
-              <img
-                src="/img/icons/Favourites (Heart Like).svg"
-                alt="Ícone de favoritar item"
-              />
-              {/* <img
-                src="/img/icons/Favourites Filled (Heart Like).svg"
-                alt="Ícone de favoritar item preenchido"
-              /> */}
-            </button>
-          </div>
-        </div>
-        <div className="catalog-section__showcase-product">
-          <div className="catalog-section__showcase-product__image">
-            <img
-              src="/img/phones/apple-iphone-xs/spacegray/00.webp"
-              alt="Imagem do Iphone XS Spacegray"
-            />
-          </div>
-          <p className="catalog-section__showcase-product__name">
-            Apple iPhone Xs 64GB Silver (iMT9G2FS/A)
-          </p>
-          <div className="catalog-section__showcase-product__prices">
-            <span className="catalog-section__showcase-product__prices-new">
-              $799
-            </span>
-            <span className="catalog-section__showcase-product__prices-old">
-              $899
-            </span>
-          </div>
-          <div className="catalog-section__showcase-product__infos">
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Screen</span>
-              <span>5.8” OLED</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Capacity</span>
-              <span>64 GB</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>RAM</span>
-              <span>4 GB</span>
-            </div>
-          </div>
-          <div className="catalog-section__showcase-product__buttons">
-            <button className="catalog-section__showcase-product__buttons-cart">
-              Add to cart
-            </button>
-            {/* <button className="catalog-section__catalogue-showcase-product__buttons-cart__pressed">
-              Added
-            </button> */}
-            <button className="catalog-section__showcase-product__buttons-favorite">
-              <img
-                src="/img/icons/Favourites (Heart Like).svg"
-                alt="Ícone de favoritar item"
-              />
-              {/* <img
-                src="/img/icons/Favourites Filled (Heart Like).svg"
-                alt="Ícone de favoritar item preenchido"
-              /> */}
-            </button>
-          </div>
-        </div>
-        <div className="catalog-section__showcase-product">
-          <div className="catalog-section__showcase-product__image">
-            <img
-              src="/img/phones/apple-iphone-xs/spacegray/00.webp"
-              alt="Imagem do Iphone XS Spacegray"
-            />
-          </div>
-          <p className="catalog-section__showcase-product__name">
-            Apple iPhone Xs 64GB Silver (iMT9G2FS/A)
-          </p>
-          <div className="catalog-section__showcase-product__prices">
-            <span className="catalog-section__showcase-product__prices-new">
-              $799
-            </span>
-            <span className="catalog-section__showcase-product__prices-old">
-              $899
-            </span>
-          </div>
-          <div className="catalog-section__showcase-product__infos">
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Screen</span>
-              <span>5.8” OLED</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>Capacity</span>
-              <span>64 GB</span>
-            </div>
-            <div className="catalog-section__showcase-product__infos-text">
-              <span>RAM</span>
-              <span>4 GB</span>
-            </div>
-          </div>
-          <div className="catalog-section__showcase-product__buttons">
-            <button className="catalog-section__showcase-product__buttons-cart">
-              Add to cart
-            </button>
-            {/* <button className="catalog-section__catalogue-showcase-product__buttons-cart__pressed">
-              Added
-            </button> */}
-            <button className="catalog-section__showcase-product__buttons-favorite">
-              <img
-                src="/img/icons/Favourites (Heart Like).svg"
-                alt="Ícone de favoritar item"
-              />
-              {/* <img
-                src="/img/icons/Favourites Filled (Heart Like).svg"
-                alt="Ícone de favoritar item preenchido"
-              /> */}
-            </button>
-          </div>
-        </div>
+        <button className="catalog-section__pages-button">
+          <img
+            src="/img/icons/Chevron (Arrow Right).svg"
+            alt="Ícone do botão para avançar uma página"
+          />
+        </button>
       </div>
     </section>
   );

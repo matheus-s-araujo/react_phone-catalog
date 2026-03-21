@@ -4,6 +4,7 @@ import './App.scss';
 import { NotFoundPage } from './components/NotFoundPage';
 import { CatalogPage } from './components/CatalogPage';
 import { Footer } from './components/Footer';
+import { HomePage } from './components/Home/HomePage';
 
 export const App = () => (
   <div className="App">
@@ -12,8 +13,11 @@ export const App = () => (
 
     <main className="App-content">
       <Routes>
-        <Route path="/"></Route>
-        <Route path="/catalog/:category" element={<CatalogPage />}></Route>
+        <Route path="/" element={<HomePage />} />
+        <Route
+          path="/catalog/:category/:page"
+          element={<CatalogPage />}
+        ></Route>
         <Route path="/"></Route>
         <Route path="/"></Route>
         <Route path="/*" element={<NotFoundPage />} />

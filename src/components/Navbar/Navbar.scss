@@ -13,6 +13,7 @@
   top: 0;
 
   &-navigation {
+    height: 100%;
     padding: 0 24px;
     display: flex;
     flex-direction: row;
@@ -32,22 +33,35 @@
     }
 
     &__pages {
+      height: 100%;
       display: flex;
       flex-direction: row;
       gap: 64px;
 
       &-option {
+        display: flex;
+        align-items: center;
         text-decoration: none;
         font-weight: 800;
         color: $text-grey;
+        position: relative;
 
         &:hover {
           color: $text-black;
           transition: 300ms;
         }
 
-        &::after {
-          border-bottom: 1px solid $text-black;
+        &.active {
+          color: $text-black;
+        }
+
+        &.active::after {
+          content: '';
+          height: 3px;
+          width: 100%;
+          position: absolute;
+          bottom: 0;
+          background-color: $text-black;
         }
       }
     }
@@ -65,9 +79,9 @@
     }
 
     &__option {
-      display: flex;
-      padding: 24px;
       height: 100%;
+      padding: 24px;
+      display: flex;
       box-shadow: -1px 0 $button-background-white;
     }
   }

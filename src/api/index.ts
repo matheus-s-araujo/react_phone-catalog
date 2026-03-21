@@ -1,0 +1,1 @@
+export { getListFromCategories } from './api';
